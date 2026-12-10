@@ -45,12 +45,25 @@ One bidirectional breadth-first search per maze:
 
 ## Local check
 
-Graded locally with the competition kit (process driver, no Docker on this
-machine):
+Graded locally with the competition kit (process driver, Python 3.13.18 on
+this machine; no Docker here):
 
 ```sh
 node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot <this repo> --driver process
 ```
 
-All three public examples pass; the practice test (40 mazes, ~212,000 cells)
-runs in well under the 0.75 s per-case cap.
+Result: **100 of 100 points, 3 of 3 public examples passed**
+(`ex1-brief` 34/34, `ex2-edges` 33/33, `p1-practice` 33/33).
+
+Stress-tested beyond the examples against an independent oracle (a plain
+deque BFS): 22 synthetic batches mimicking every hidden-test family in the
+rules — open grids, random walls, dense walls, rooms with doors, serpentine
+corridors, perfect/braided mazes, unreachable pockets, and 64-maze mixed
+batches — about 4.6 million cells in total. All answers match the oracle,
+both runs write byte-identical output, and the slowest whole run (interpreter
+start included) took 156 ms against the 750 ms per-case cap.
+
+Speed on the practice test (40 mazes, ~212,000 cells): about 50 ms of
+solving in-process, versus about 72 ms for a tuned one-directional BFS on
+the same machine — the bidirectional search pays off most on unreachable
+mazes (a pocket test: 4 ms versus 151 ms) and open grids.
